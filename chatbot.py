@@ -33,23 +33,18 @@ def run_chatbot():
     print("=" * 60)
     print("Type 'help' for a list of commands or 'exit' to quit.\n")
     
-    # Infinite loop to keep chatbot alive
     while True:
-        # Capture and sanitize user input
         user_input = input("You: ").lower().strip()
         
-        # Exit conditions - break out of the loop
         if user_input in ["exit", "bye", "quit"]:
             exit_message = knowledge_base.get(user_input, "Goodbye!")
             print(f"Bot: {exit_message}")
             break
         
-        # Ignore empty inputs
         if not user_input:
             print("Bot: Please say something!\n")
             continue
         
-        # Use .get() method for O(1) lookup with fallback response
         response = knowledge_base.get(
             user_input,
             "I don't have a response for that. Try 'help' to see what I can do!"
